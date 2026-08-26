@@ -5,7 +5,22 @@
     "body_part": "chest",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0025", "0662", "0308"]
+    "exercise_ids": [
+      "0025",
+      "0662",
+      "0308"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Chest Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   },
   {
     "id": "back",
@@ -13,7 +28,22 @@
     "body_part": "back",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0652", "0027", "3017"]
+    "exercise_ids": [
+      "0652",
+      "0027",
+      "3017"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Back Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   },
   {
     "id": "shoulders",
@@ -21,7 +51,22 @@
     "body_part": "shoulders",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0405", "0334", "0310"]
+    "exercise_ids": [
+      "0405",
+      "0334",
+      "0310"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Shoulders Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   },
   {
     "id": "upper-arms",
@@ -29,15 +74,22 @@
     "body_part": "upper arms",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0294", "0313", "0814"]
-  },
-  {
-    "id": "lower-arms",
-    "name": "Forearms Workout",
-    "body_part": "lower arms",
-    "work_seconds": 45,
-    "rest_seconds": 15,
-    "exercise_ids": ["0126", "0082", "0247"]
+    "exercise_ids": [
+      "0294",
+      "0313",
+      "0814"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Arms Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   },
   {
     "id": "upper-legs",
@@ -45,7 +97,22 @@
     "body_part": "upper legs",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0043", "0336", "0032"]
+    "exercise_ids": [
+      "0043",
+      "0336",
+      "0032"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Legs Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   },
   {
     "id": "lower-legs",
@@ -53,7 +120,22 @@
     "body_part": "lower legs",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0417", "0088", "1370"]
+    "exercise_ids": [
+      "0417",
+      "0088",
+      "1370"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Calves Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   },
   {
     "id": "waist",
@@ -61,7 +143,115 @@
     "body_part": "waist",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["0001", "0687", "2466"]
+    "exercise_ids": [
+      "0001",
+      "0687",
+      "2466"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Core Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
+  },
+  {
+    "id": "handstand-skill",
+    "name": "Handstand Training",
+    "title": "Handstand Training",
+    "body_part": "upper arms",
+    "type": "skill",
+    "category": "skill",
+    "description": "A 35-minute handstand session: wrist prep, scapular control, wall holds, and pressing strength. Scale hold time to your level — chest-to-wall for beginners, kick-up attempts for intermediate, freestanding holds for advanced.",
+    "work_seconds": 30,
+    "rest_seconds": 90,
+    "exercise_ids": ["1428", "0721", "3662", "3665", "0688", "3302", "0279", "0473"],
+    "durationMinutes": 35,
+    "notes": "Rest fully between handstand sets — quality over quantity. Stop a set early if your form breaks.",
+    "exercises": [
+      {
+        "exercise_id": "1428",
+        "order": 1,
+        "section": "warm_up",
+        "sets": 1,
+        "reps": 20,
+        "rest_seconds": 0,
+        "notes": "10 circles forward, 10 backward. Lift hands briefly at the top of each circle to decompress joints."
+      },
+      {
+        "exercise_id": "0721",
+        "order": 2,
+        "section": "warm_up",
+        "sets": 1,
+        "reps": 5,
+        "each_side": true,
+        "rest_seconds": 0,
+        "notes": "Hold each pull for 3 seconds. Feel the stretch along the wrist and forearm."
+      },
+      {
+        "exercise_id": "3662",
+        "order": 3,
+        "section": "warm_up",
+        "sets": 2,
+        "reps": 8,
+        "rest_seconds": 15,
+        "notes": "Slow and controlled transition. Primes the shoulder complex."
+      },
+      {
+        "exercise_id": "3665",
+        "order": 4,
+        "section": "main",
+        "sets": 3,
+        "duration_seconds": 30,
+        "rest_seconds": 60,
+        "notes": "Stack wrists under shoulders, squeeze glutes and quads. This is your handstand body-line drill."
+      },
+      {
+        "exercise_id": "0688",
+        "order": 5,
+        "section": "main",
+        "sets": 3,
+        "reps": 10,
+        "rest_seconds": 90,
+        "notes": "Hang with straight arms. Depress scapulae fully down, then let them rise. Full range, no elbow bend."
+      },
+      {
+        "exercise_id": "3302",
+        "order": 6,
+        "section": "main",
+        "sets": 5,
+        "duration_seconds": 25,
+        "rest_seconds": 90,
+        "notes": "Chest-to-wall. Push the floor away so scapulae elevate at the top. Scale hold time to your level."
+      },
+      {
+        "exercise_id": "0279",
+        "order": 7,
+        "section": "main",
+        "sets": 3,
+        "reps": 8,
+        "rest_seconds": 90,
+        "notes": "Feet elevated on chair or box into a pike shape — mimics the overhead pressing angle of a handstand."
+      },
+      {
+        "exercise_id": "0473",
+        "order": 8,
+        "section": "main",
+        "sets": 3,
+        "reps": 10,
+        "rest_seconds": 60,
+        "notes": "Straight arms, compress hips toward hands at the top. Core compression transfers directly to handstand body line."
+      }
+    ],
+    "videoUrl": "",
+    "video_url": "",
+    "color": "#E8F4FD",
+    "createdAt": 1787659200000
   },
   {
     "id": "cardio",
@@ -69,6 +259,21 @@
     "body_part": "cardio",
     "work_seconds": 45,
     "rest_seconds": 15,
-    "exercise_ids": ["1160", "2612", "0685"]
+    "exercise_ids": [
+      "1160",
+      "2612",
+      "0685"
+    ],
+    "type": "workout",
+    "category": "",
+    "description": "",
+    "video_url": "",
+    "title": "Cardio Workout",
+    "durationMinutes": 3,
+    "videoUrl": "",
+    "notes": "",
+    "exercises": [],
+    "color": "#F0F2F5",
+    "createdAt": 1787670634817
   }
 ]

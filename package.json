@@ -3,9 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "engines": {
-    "node": "22.x"
+    "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/build-api-data.mjs"
+    "build": "node scripts/build-api-data.mjs",
+    "dev": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "dotenv": "^17.4.2"
   }
 }

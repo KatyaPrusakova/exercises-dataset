@@ -1,0 +1,535 @@
+[
+  {
+    "id": "handstand-progression",
+    "name": "Handstand Progression",
+    "type": "skill",
+    "description": "A 26-week, stage-by-stage program that takes you from zero to a 10-second freestanding handstand using nothing but bodyweight and a wall. Each phase has a clear checkpoint — advance only when you consistently hit it.",
+    "goal": "10-second freestanding handstand",
+    "difficulty": "Intermediate",
+    "duration_weeks": 26,
+    "frequency_per_week": 3,
+    "session_duration_minutes": 35,
+    "equipment_needed": ["body weight", "wall", "pull-up bar"],
+    "tags": ["calisthenics", "balance", "gymnastics", "handstand", "bodyweight"],
+    "warm_up": {
+      "duration_minutes": 5,
+      "note": "Perform this warm-up before every session in every phase. Move slowly and intentionally — this is activation, not exercise.",
+      "exercises": [
+        {
+          "exercise_id": "1428",
+          "order": 1,
+          "sets": 1,
+          "reps": 20,
+          "rest_seconds": 0,
+          "each_side": false,
+          "notes": "10 circles forward, 10 backward. Lift hands off floor briefly at top of each circle to decompress joints."
+        },
+        {
+          "exercise_id": "0721",
+          "order": 2,
+          "sets": 1,
+          "reps": 5,
+          "rest_seconds": 0,
+          "each_side": true,
+          "notes": "Hold each pull for 3 seconds. Feel the stretch along the wrist and forearm."
+        },
+        {
+          "exercise_id": "0669",
+          "order": 3,
+          "sets": 1,
+          "duration_seconds": 30,
+          "rest_seconds": 0,
+          "each_side": true,
+          "notes": "Pull the arm across the chest at shoulder height. Keep the shoulder down."
+        },
+        {
+          "exercise_id": "1271",
+          "order": 4,
+          "sets": 1,
+          "duration_seconds": 30,
+          "rest_seconds": 0,
+          "each_side": false,
+          "notes": "Interlace fingers behind back, squeeze shoulder blades, lift chest."
+        },
+        {
+          "exercise_id": "3662",
+          "order": 5,
+          "sets": 2,
+          "reps": 8,
+          "rest_seconds": 15,
+          "each_side": false,
+          "notes": "Slow and controlled. Feel the transition from posterior to anterior chain. This primes the shoulder complex."
+        }
+      ]
+    },
+    "phases": [
+      {
+        "id": "phase-1-foundation",
+        "phase": 1,
+        "label": "Foundation",
+        "weeks": [1, 4],
+        "goal": "Build the three prerequisites for handstand: wrist durability, hollow-body tension, and active scapular control.",
+        "checkpoint": "Hold a power point plank for 60 seconds AND complete 3 × 10 scapular pull-ups with full range and no shrugging",
+        "frequency_per_week": 3,
+        "rest_days_between_sessions": 1,
+        "note": "All three weekly sessions use the same template. Progress by adding 5 seconds to holds and 1 rep to sets each week.",
+        "workouts": [
+          {
+            "id": "p1-session-a",
+            "name": "Foundation",
+            "estimated_minutes": 32,
+            "exercises": [
+              {
+                "exercise_id": "3665",
+                "order": 1,
+                "sets": 4,
+                "duration_seconds": 30,
+                "rest_seconds": 60,
+                "weekly_progression": "+5 seconds per week (target: 60s by week 4)",
+                "notes": "Stack wrists under shoulders, squeeze glutes and quads, press the floor away. This is your handstand body-line drill."
+              },
+              {
+                "exercise_id": "0276",
+                "order": 2,
+                "sets": 3,
+                "reps": 10,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Lower back stays glued to floor throughout. Extend opposite arm and leg slowly. This is anti-extension core work."
+              },
+              {
+                "exercise_id": "0688",
+                "order": 3,
+                "sets": 3,
+                "reps": 10,
+                "rest_seconds": 90,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Hang from bar with straight arms. Depress scapulae (pull shoulders DOWN) without bending elbows — then let them rise. Full range only."
+              },
+              {
+                "exercise_id": "0464",
+                "order": 4,
+                "sets": 3,
+                "reps": 8,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Each side counts as one rep. Rotate the dumbbell (or just the arm) slowly. Hips stay square."
+              },
+              {
+                "exercise_id": "3011",
+                "order": 5,
+                "sets": 3,
+                "reps": 10,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Hands on an elevated surface. Push the floor away at the top to fully protract scapulae — this is the 'shoulder shrug' at the top of a handstand."
+              }
+            ]
+          }
+        ],
+        "schedule": [
+          { "day": 1, "label": "Monday", "workout_id": "p1-session-a" },
+          { "day": 3, "label": "Wednesday", "workout_id": "p1-session-a" },
+          { "day": 5, "label": "Friday", "workout_id": "p1-session-a" }
+        ]
+      },
+      {
+        "id": "phase-2-wall-handstand",
+        "phase": 2,
+        "label": "Wall Handstand",
+        "weeks": [5, 10],
+        "goal": "Develop correct overhead alignment and shoulder endurance through chest-to-wall holds. Build the pressing strength to support longer holds.",
+        "checkpoint": "Hold a chest-to-wall handstand for 60 seconds with straight body, active shoulders (scapulae elevated and pushed UP), and controlled breathing",
+        "frequency_per_week": 4,
+        "rest_days_between_sessions": null,
+        "note": "Session A is the primary skill day. Session B is the strength-support day. Alternate A–B–A–B across the week.",
+        "workouts": [
+          {
+            "id": "p2-session-a",
+            "name": "Wall Handstand — Skill",
+            "estimated_minutes": 35,
+            "exercises": [
+              {
+                "exercise_id": "3302",
+                "order": 1,
+                "sets": 5,
+                "duration_seconds": 20,
+                "rest_seconds": 90,
+                "weekly_progression": "+5 seconds per week (target: 45s by week 10)",
+                "notes": "Chest faces wall. Walk hands in close (15–20 cm from wall). Stack wrists–elbows–shoulders. Push floor away so scapulae ELEVATE. This is the priority exercise of the entire program."
+              },
+              {
+                "exercise_id": "0279",
+                "order": 2,
+                "sets": 4,
+                "reps": 8,
+                "rest_seconds": 90,
+                "weekly_progression": "+1 rep per week",
+                "notes": "Feet elevated on a chair or box, form a pike shape. This mimics the overhead pressing angle of a handstand. Keep core tight throughout."
+              },
+              {
+                "exercise_id": "0464",
+                "order": 3,
+                "sets": 3,
+                "reps": 10,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Rotational stability maintenance."
+              }
+            ]
+          },
+          {
+            "id": "p2-session-b",
+            "name": "Wall Handstand — Strength",
+            "estimated_minutes": 33,
+            "exercises": [
+              {
+                "exercise_id": "3302",
+                "order": 1,
+                "sets": 3,
+                "duration_seconds": 30,
+                "rest_seconds": 90,
+                "weekly_progression": "Match Session A hold time",
+                "notes": "Same cues as Session A. Lower volume on this day — the goal is groove not fatigue."
+              },
+              {
+                "exercise_id": "0473",
+                "order": 2,
+                "sets": 3,
+                "reps": 10,
+                "rest_seconds": 90,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Hang from bar, keep arms straight, and compress hips toward hands. This core-compression strength directly transfers to the hollow handstand shape."
+              },
+              {
+                "exercise_id": "0688",
+                "order": 3,
+                "sets": 3,
+                "reps": 12,
+                "rest_seconds": 90,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Scapular strength maintenance from Phase 1."
+              },
+              {
+                "exercise_id": "3011",
+                "order": 4,
+                "sets": 3,
+                "reps": 12,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Protraction strength — the push you feel at the top of the handstand."
+              }
+            ]
+          }
+        ],
+        "schedule": [
+          { "day": 1, "label": "Monday", "workout_id": "p2-session-a" },
+          { "day": 2, "label": "Tuesday", "workout_id": "p2-session-b" },
+          { "day": 4, "label": "Thursday", "workout_id": "p2-session-a" },
+          { "day": 5, "label": "Friday", "workout_id": "p2-session-b" }
+        ]
+      },
+      {
+        "id": "phase-3-kickup",
+        "phase": 3,
+        "label": "Kick-Up & Balance",
+        "weeks": [11, 18],
+        "goal": "Learn a consistent, controlled kick-up and find the freestanding balance point. Practice the pirouette bail for safety.",
+        "checkpoint": "Achieve a 5-second freestanding handstand balance 3 times within one session, using a controlled kick-up and pirouette-out exit",
+        "frequency_per_week": 4,
+        "rest_days_between_sessions": null,
+        "note": "Session A is pure kick-up practice — the most important session. Session B builds the pressing and core strength to extend future hold times. Do A–B–A–B.",
+        "workouts": [
+          {
+            "id": "p3-session-a",
+            "name": "Kick-Up Practice",
+            "estimated_minutes": 35,
+            "exercises": [
+              {
+                "exercise_id": "3302",
+                "order": 1,
+                "sets": 8,
+                "reps": 5,
+                "rest_seconds": 45,
+                "weekly_progression": "Each week focus on one cue: week 11 entry timing, week 12 hand position, week 13 bail control, week 14 hold extension",
+                "notes": "Each 'rep' is one kick-up attempt. Kick up to or near the wall. Aim for a measured, identical kick each time — not brute force. Pirouette out before you crash. 45s rest is short by design: light fatigue improves proprioception."
+              },
+              {
+                "exercise_id": "0471",
+                "order": 2,
+                "sets": 4,
+                "reps": 5,
+                "rest_seconds": 120,
+                "weekly_progression": "+1 rep per week (target: 4 × 8 by week 18)",
+                "notes": "Wall-supported HSPU. Lower nose to wall with control. This builds the pressing endurance to hold longer once you can balance."
+              },
+              {
+                "exercise_id": "0473",
+                "order": 3,
+                "sets": 3,
+                "reps": 12,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Core compression maintenance. Pull navel to spine at the top."
+              }
+            ]
+          },
+          {
+            "id": "p3-session-b",
+            "name": "Strength Support",
+            "estimated_minutes": 36,
+            "exercises": [
+              {
+                "exercise_id": "0471",
+                "order": 1,
+                "sets": 4,
+                "reps": 6,
+                "rest_seconds": 120,
+                "weekly_progression": "+1 rep per week",
+                "notes": "Primary pressing strength day. Lower with a 3-second count."
+              },
+              {
+                "exercise_id": "3301",
+                "order": 2,
+                "sets": 4,
+                "duration_seconds": 20,
+                "rest_seconds": 90,
+                "weekly_progression": "+5 seconds per week (target: 40s by week 18)",
+                "notes": "Lean forward on bent knees until shoulders are over wrists. Hold the lean, don't just sit on your knees. This builds the planche-lean wrist and shoulder strength that extends handstand balance time."
+              },
+              {
+                "exercise_id": "0473",
+                "order": 3,
+                "sets": 3,
+                "reps": 12,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Core compression."
+              },
+              {
+                "exercise_id": "0688",
+                "order": 4,
+                "sets": 3,
+                "reps": 15,
+                "rest_seconds": 90,
+                "weekly_progression": "Maintain — quality over quantity",
+                "notes": "Scapular strength maintenance."
+              }
+            ]
+          }
+        ],
+        "schedule": [
+          { "day": 1, "label": "Monday", "workout_id": "p3-session-a" },
+          { "day": 2, "label": "Tuesday", "workout_id": "p3-session-b" },
+          { "day": 4, "label": "Thursday", "workout_id": "p3-session-a" },
+          { "day": 5, "label": "Friday", "workout_id": "p3-session-b" }
+        ]
+      },
+      {
+        "id": "phase-4-freestanding",
+        "phase": 4,
+        "label": "Freestanding Handstand",
+        "weeks": [19, 26],
+        "goal": "Extend freestanding balance time to 10 seconds by learning finger-pressure micro-corrections. Build strict HSPU for long-term handstand strength.",
+        "checkpoint": "Hold a freestanding handstand for 10 consecutive seconds with a controlled kick-up entry and pirouette-out exit — reproducible, not a one-off",
+        "frequency_per_week": 4,
+        "rest_days_between_sessions": null,
+        "note": "Session A is now pure freestanding attempts — the wall is only used as a safety net. Session B is heavy pressing and planche work. Do A–B–A–B. Once you hit the checkpoint, continue this phase indefinitely to build consistency.",
+        "workouts": [
+          {
+            "id": "p4-session-a",
+            "name": "Freestanding Attempts",
+            "estimated_minutes": 38,
+            "exercises": [
+              {
+                "exercise_id": "3302",
+                "order": 1,
+                "sets": 10,
+                "reps": 3,
+                "rest_seconds": 45,
+                "weekly_progression": "Track your best hold time each session. Target +1 second per week.",
+                "notes": "Each 'rep' is one freestanding attempt. Kick up, find the balance point with finger pressure, hold as long as possible, pirouette out. Short rest keeps the nervous system fresh for balance work. Stop the set if form degrades."
+              },
+              {
+                "exercise_id": "0471",
+                "order": 2,
+                "sets": 4,
+                "reps": 6,
+                "rest_seconds": 120,
+                "weekly_progression": "+1 rep per week (target: 4 × 10 by end of phase)",
+                "notes": "Strict nose-to-wall HSPU. The gold standard: nose touches wall on the way down, full lockout at top."
+              },
+              {
+                "exercise_id": "0473",
+                "order": 3,
+                "sets": 3,
+                "reps": 15,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Core compression — fundamental for maintaining body line during long holds."
+              }
+            ]
+          },
+          {
+            "id": "p4-session-b",
+            "name": "Pressing Strength",
+            "estimated_minutes": 37,
+            "exercises": [
+              {
+                "exercise_id": "0471",
+                "order": 1,
+                "sets": 5,
+                "reps": 5,
+                "rest_seconds": 120,
+                "weekly_progression": "Add difficulty: move feet further from wall, reduce wall-contact",
+                "notes": "Heavy pressing day. Aim for 5 clean reps — slower and heavier than Session A."
+              },
+              {
+                "exercise_id": "3301",
+                "order": 2,
+                "sets": 5,
+                "duration_seconds": 30,
+                "rest_seconds": 90,
+                "weekly_progression": "+5 seconds per week",
+                "notes": "Increase forward lean each week. Eventually the knees leave the floor slightly — that is tuck planche territory."
+              },
+              {
+                "exercise_id": "0473",
+                "order": 3,
+                "sets": 3,
+                "reps": 15,
+                "rest_seconds": 60,
+                "weekly_progression": "+2 reps per week",
+                "notes": "Core compression."
+              },
+              {
+                "exercise_id": "0688",
+                "order": 4,
+                "sets": 3,
+                "reps": 15,
+                "rest_seconds": 90,
+                "weekly_progression": "Maintain quality",
+                "notes": "Scapular control — never let this deteriorate."
+              }
+            ]
+          }
+        ],
+        "schedule": [
+          { "day": 1, "label": "Monday", "workout_id": "p4-session-a" },
+          { "day": 2, "label": "Tuesday", "workout_id": "p4-session-b" },
+          { "day": 4, "label": "Thursday", "workout_id": "p4-session-a" },
+          { "day": 5, "label": "Friday", "workout_id": "p4-session-b" }
+        ]
+      }
+    ],
+    "created_at": "2026-08-26T00:00:00Z"
+  },
+  {
+    "id": "beginner-strength-ab",
+    "name": "Beginner Strength A/B",
+    "type": "program",
+    "description": "A full-body A/B alternating program built around the six fundamental movement patterns. Train three days per week with at least one rest day between sessions.",
+    "goal": "Build foundational strength in the squat, hinge, press, and pull patterns",
+    "difficulty": "Beginner",
+    "duration_weeks": 8,
+    "frequency_per_week": 3,
+    "session_duration_minutes": 50,
+    "equipment_needed": ["barbell", "pull-up bar"],
+    "tags": ["strength", "beginner", "full body", "barbell"],
+    "warm_up": null,
+    "workouts": [
+      {
+        "id": "workout-full-body-a",
+        "name": "Full Body A",
+        "focus": "squat, horizontal push, horizontal pull",
+        "estimated_minutes": 50,
+        "exercises": [
+          {
+            "exercise_id": "0043",
+            "order": 1,
+            "sets": 3,
+            "reps": 8,
+            "rest_seconds": 180,
+            "notes": "Add 2.5 kg when all 3 sets are completed with good form"
+          },
+          {
+            "exercise_id": "0025",
+            "order": 2,
+            "sets": 3,
+            "reps": 8,
+            "rest_seconds": 120,
+            "notes": "Keep shoulder blades retracted throughout the set"
+          },
+          {
+            "exercise_id": "0027",
+            "order": 3,
+            "sets": 3,
+            "reps": 8,
+            "rest_seconds": 120,
+            "notes": "Hinge at the hips; row to lower chest"
+          }
+        ]
+      },
+      {
+        "id": "workout-full-body-b",
+        "name": "Full Body B",
+        "focus": "hinge, vertical push, vertical pull",
+        "estimated_minutes": 50,
+        "exercises": [
+          {
+            "exercise_id": "0032",
+            "order": 1,
+            "sets": 3,
+            "reps": 5,
+            "rest_seconds": 180,
+            "notes": "Lower reps — focus on tight setup and controlled descent"
+          },
+          {
+            "exercise_id": "ff-0151",
+            "order": 2,
+            "sets": 3,
+            "reps": 8,
+            "rest_seconds": 120,
+            "notes": "Press straight overhead; do not flare elbows excessively"
+          },
+          {
+            "exercise_id": "0652",
+            "order": 3,
+            "sets": 3,
+            "reps": null,
+            "duration_seconds": null,
+            "rest_seconds": 120,
+            "notes": "Do max clean reps; stop before failure. Use assisted pull-up if needed."
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "phase": 1,
+        "label": "Foundation",
+        "weeks": [1, 4],
+        "notes": "Learn the movements. Add weight only when technique is solid. ABA week pattern.",
+        "frequency_per_week": 3,
+        "schedule": [
+          { "day": 1, "label": "Monday", "workout_id": "workout-full-body-a" },
+          { "day": 3, "label": "Wednesday", "workout_id": "workout-full-body-b" },
+          { "day": 5, "label": "Friday", "workout_id": "workout-full-body-a" }
+        ]
+      },
+      {
+        "phase": 2,
+        "label": "Volume",
+        "weeks": [5, 8],
+        "notes": "Increase to 4 sets per exercise. BAB week pattern to balance total volume. Deload on week 8 by dropping back to 3 sets at the same weights.",
+        "frequency_per_week": 3,
+        "schedule": [
+          { "day": 1, "label": "Monday", "workout_id": "workout-full-body-b" },
+          { "day": 3, "label": "Wednesday", "workout_id": "workout-full-body-a" },
+          { "day": 5, "label": "Friday", "workout_id": "workout-full-body-b" }
+        ]
+      }
+    ],
+    "created_at": "2026-08-26T00:00:00Z"
+  }
+]

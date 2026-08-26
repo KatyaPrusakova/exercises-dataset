@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Exercise Dataset</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #fff;
+  --border: #dde1e7;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --danger: #dc2626;
+  --text: #111827;
+  --muted: #6b7280;
+  --success: #16a34a;
+  --warning: #d97706;
+  --radius: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+body { font: 14px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+/* HEADER */
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 0 20px; display: flex; align-items: center; gap: 16px;
+  height: 52px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+}
+header h1 { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; }
+.tab-btn {
+  padding: 6px 14px; border: none; border-radius: var(--radius);
+  background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted);
+}
+.tab-btn.active { background: #e8f0fe; color: var(--primary); }
+.spacer { flex: 1; }
+.token-area { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.token-area input {
+  padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius);
+  width: 180px; font-size: 13px;
+}
+#auth-badge {
+  padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600;
+  background: #fee2e2; color: var(--danger);
+}
+#auth-badge.ok { background: #dcfce7; color: var(--success); }
+
+/* MAIN */
+main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+
+/* TOOLBAR */
+.toolbar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px;
+}
+.toolbar input[type=text], .toolbar select {
+  padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; background: var(--surface);
+}
+.toolbar input[type=text] { min-width: 220px; }
+.count-info { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+/* BUTTONS */
+button { cursor: pointer; border: none; border-radius: var(--radius); font-size: 13px; font-weight: 500; padding: 5px 12px; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-ghost { background: none; border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { background: var(--bg); }
+.btn-sm { padding: 3px 8px; font-size: 12px; }
+.btn-success { background: var(--success); color: #fff; }
+
+/* TABLE */
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+thead { background: #f8fafc; }
+th { padding: 8px 10px; text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 7px 10px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafbfd; }
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600;
+}
+.badge-gif { background: #dcfce7; color: var(--success); }
+.badge-yt { background: #fee2e2; color: var(--danger); }
+.badge-none { background: #f3f4f6; color: var(--muted); }
+.gif-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
+.name-cell { max-width: 240px; }
+.name-cell span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+td .actions { display: flex; gap: 4px; }
+
+/* PAGINATION */
+.pagination { display: flex; gap: 6px; align-items: center; padding: 10px 0; justify-content: center; }
+.pagination button { padding: 4px 10px; }
+
+/* ── WORKOUTS / SKILLS ─────────────────────────────────────── */
+.wo-header {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wo-header h2 { font-size: 15px; font-weight: 700; }
+.type-tabs { display: flex; gap: 4px; }
+.type-tab {
+  padding: 5px 14px; border-radius: 99px; border: 1.5px solid var(--border);
+  background: none; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.type-tab.active { border-color: var(--primary); background: #e8f0fe; color: var(--primary); }
+
+.category-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.cat-pill {
+  padding: 4px 14px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  border: 1.5px solid transparent; cursor: pointer; transition: all .15s;
+}
+.cat-pill:hover { opacity: .85; }
+.cat-pill.active { border-color: #000 !important; }
+
+.wo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.wo-card {
+  border-radius: 12px; padding: 16px; position: relative; overflow: hidden;
+  border: 1.5px solid rgba(0,0,0,.08);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.wo-card-type {
+  position: absolute; top: 12px; right: 12px;
+  padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700;
+  background: rgba(0,0,0,.08); color: rgba(0,0,0,.55);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.wo-card-cat {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  color: rgba(0,0,0,.45); margin-bottom: 2px;
+}
+.wo-card h3 { font-size: 15px; font-weight: 700; line-height: 1.3; padding-right: 48px; }
+.wo-card-meta { font-size: 12px; color: rgba(0,0,0,.5); }
+.wo-card-notes {
+  font-size: 12px; color: rgba(0,0,0,.55); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.wo-card-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.wo-card-actions button, .wo-card-actions a {
+  padding: 4px 10px; border-radius: var(--radius); font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(0,0,0,.14); background: rgba(255,255,255,.6);
+  color: rgba(0,0,0,.7); cursor: pointer; text-decoration: none; display: inline-block;
+}
+.wo-card-actions button:hover, .wo-card-actions a:hover { background: rgba(255,255,255,.9); }
+.wo-card-actions .btn-del { border-color: rgba(200,0,0,.2); color: var(--danger); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  display: flex; align-items: flex-start; justify-content: center;
+  z-index: 1000; overflow-y: auto; padding: 20px;
+}
+.modal-overlay.hidden { display: none; }
+.modal-box {
+  background: var(--surface); border-radius: 10px; box-shadow: 0 8px 40px rgba(0,0,0,.2);
+  width: 100%; max-width: 760px; margin: auto;
+}
+.modal-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.modal-header h2 { font-size: 15px; font-weight: 700; flex: 1; }
+.modal-body { padding: 20px; max-height: 78vh; overflow-y: auto; }
+.modal-footer {
+  padding: 12px 20px; border-top: 1px solid var(--border);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+
+/* FORM */
+.form-section { margin-bottom: 20px; }
+.form-section h3 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 12px; font-weight: 600; color: var(--muted); }
+input[type=text], input[type=url], input[type=number], textarea, select {
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; font-family: inherit; background: var(--surface); color: var(--text); width: 100%;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+textarea { resize: vertical; min-height: 70px; }
+
+/* MEDIA SECTION */
+.media-row { display: flex; gap: 16px; align-items: flex-start; }
+.gif-preview-box {
+  width: 90px; height: 90px; border: 2px dashed var(--border); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  overflow: hidden; background: #f8fafc;
+}
+.gif-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+.media-fields { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.match-row { display: flex; gap: 6px; }
+.match-results { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; max-height: 160px; overflow-y: auto; }
+.match-result-item {
+  display: flex; align-items: center; gap: 8px; padding: 4px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font-size: 12px;
+}
+.match-result-item:hover { background: #e8f0fe; border-color: var(--primary); }
+.match-result-item img { width: 32px; height: 32px; object-fit: cover; border-radius: 3px; }
+
+/* CHECKBOXES GRID */
+.checkbox-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.checkbox-grid label {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 400; color: var(--text);
+  padding: 3px 8px; border: 1px solid var(--border); border-radius: 99px; cursor: pointer;
+}
+.checkbox-grid label:has(input:checked) { background: #e8f0fe; border-color: var(--primary); color: var(--primary); }
+.checkbox-grid input { display: none; }
+
+/* COLOR SWATCHES */
+.color-swatches { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.swatch {
+  width: 28px; height: 28px; border-radius: 6px; border: 2px solid transparent;
+  cursor: pointer; transition: transform .1s;
+}
+.swatch:hover { transform: scale(1.15); }
+.swatch.selected { border-color: #000; transform: scale(1.1); }
+#wo-color-preview {
+  width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* INLINE EXERCISE EDITOR */
+.ex-steps { display: flex; flex-direction: column; gap: 6px; }
+.ex-step-row {
+  display: flex; gap: 6px; align-items: center;
+  background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 8px;
+}
+.ex-step-row input[type=text] { flex: 1; min-width: 0; }
+.ex-step-row input[type=number] { width: 70px; }
+.ex-step-row select { width: 80px; }
+.ex-step-row .del-step { color: var(--muted); background: none; padding: 2px 6px; font-size: 16px; }
+.ex-step-row .del-step:hover { color: var(--danger); }
+.step-num { font-size: 11px; color: var(--muted); font-weight: 700; min-width: 18px; text-align: right; }
+
+/* TOAST */
+#toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: #1f2937; color: #fff; padding: 10px 18px; border-radius: var(--radius);
+  font-size: 13px; box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  transform: translateY(80px); opacity: 0; transition: all .3s;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.error { background: var(--danger); }
+.hidden { display: none !important; }
+.loading { color: var(--muted); padding: 24px; text-align: center; }
+.note { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Exercise Admin</h1>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="exercises" onclick="showTab('exercises')">Exercises</button>
+    <button class="tab-btn" data-tab="workouts" onclick="showTab('workouts')">Workouts &amp; Skills</button>
+  </nav>
+  <span class="spacer"></span>
+  <div class="token-area">
+    <span>Token:</span>
+    <input type="password" id="token-input" placeholder="ADMIN_TOKEN" oninput="onTokenChange()">
+    <span id="auth-badge">Not verified</span>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════════════ EXERCISES TAB ══════════════════ -->
+  <section id="tab-exercises">
+    <div class="toolbar">
+      <input type="text" id="ex-search" placeholder="Search exercises..." oninput="debounceSearch()">
+      <select id="ex-body-part" onchange="loadExercises(0)">
+        <option value="">All body parts</option>
+        <option>back</option><option>cardio</option><option>chest</option>
+        <option>lower arms</option><option>lower legs</option><option>neck</option>
+        <option>shoulders</option><option>upper arms</option><option>upper legs</option><option>waist</option>
+      </select>
+      <select id="ex-media" onchange="loadExercises(0)">
+        <option value="">All media</option>
+        <option value="gif">Has GIF</option>
+        <option value="youtube">YouTube only</option>
+        <option value="none">No media</option>
+      </select>
+      <span class="count-info" id="ex-count"></span>
+      <button class="btn-primary" onclick="openExerciseModal(null)">+ Add Exercise</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Preview</th><th>Name</th><th>Media</th>
+            <th>Body Part</th><th>Equipment</th><th>Difficulty</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ex-tbody"><tr><td colspan="8" class="loading">Enter your token to load exercises</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="ex-pagination"></div>
+  </section>
+
+  <!-- ══════════════════ WORKOUTS & SKILLS TAB ══════════════════ -->
+  <section id="tab-workouts" class="hidden">
+    <div class="wo-header">
+      <div class="type-tabs">
+        <button class="type-tab active" data-wtype="all"   onclick="setWoType('all')">All</button>
+        <button class="type-tab"        data-wtype="workout" onclick="setWoType('workout')">Workouts</button>
+        <button class="type-tab"        data-wtype="skill"   onclick="setWoType('skill')">Skills</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn-primary" onclick="openWorkoutModal(null,'workout')">+ Workout</button>
+      <button class="btn-ghost"   onclick="openWorkoutModal(null,'skill')">+ Skill</button>
+    </div>
+    <div class="category-pills" id="wo-cat-pills">
+      <!-- built by JS -->
+    </div>
+    <div class="wo-grid" id="wo-grid">
+      <div class="loading">Loading...</div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════════════ EXERCISE EDIT MODAL ══════════════════ -->
+<div class="modal-overlay hidden" id="ex-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="ex-modal-title">Edit Exercise</h2>
+      <button class="btn-ghost btn-sm" onclick="closeModal('ex-modal')">✕ Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-section">
+        <h3>Media</h3>
+        <div class="media-row">
+          <div class="gif-preview-box">
+            <img id="gif-preview" src="" alt="" onerror="this.style.display='none'" style="display:none">
+            <span id="gif-placeholder" style="font-size:11px;color:var(--muted)">No GIF</span>
+          </div>
+          <div class="media-fields">
+            <div class="form-group">
+              <label>GIF URL (relative path)</label>
+              <input type="text" id="f-gif_url" placeholder="videos/0001-xxxxxx.gif" oninput="previewGif()">
+            </div>
+            <div class="form-group">
+              <label>Image URL (relative path)</label>
+              <input type="text" id="f-image" placeholder="images/0001-xxxxxx.jpg">
+            </div>
+            <div class="form-group">
+              <label>Media ID</label>
+              <input type="text" id="f-media_id" placeholder="xxxxxx">
+            </div>
+            <div>
+              <label style="display:block;margin-bottom:4px">Upload GIF or Image</label>
+              <input type="file" id="f-upload" accept=".gif,.jpg,.jpeg,.png" onchange="handleUpload()">
+              <span class="note" id="upload-status"></span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label style="display:block;margin-bottom:6px">Match GIF from main exercises.json</label>
+          <div class="match-row">
+            <input type="text" id="match-search" placeholder="Search by exercise name..." style="flex:1">
+            <button class="btn-ghost" onclick="searchMainDb()">Search</button>
+          </div>
+          <div class="match-results" id="match-results"></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Basic Info</h3>
+        <div class="form-grid">
+          <div class="form-group full"><label>Name *</label><input type="text" id="f-name" required></div>
+          <div class="form-group"><label>Equipment</label><input type="text" id="f-equipment"></div>
+          <div class="form-group"><label>Target Muscle</label><input type="text" id="f-target"></div>
+          <div class="form-group"><label>Muscle Group</label><input type="text" id="f-muscle_group"></div>
+          <div class="form-group"><label>Secondary Muscles (comma-separated)</label><input type="text" id="f-secondary_muscles"></div>
+          <div class="form-group">
+            <label>Body Part</label>
+            <select id="f-body_part">
+              <option value="">— select —</option>
+              <option>back</option><option>cardio</option><option>chest</option>
+              <option>lower arms</option><option>lower legs</option><option>neck</option>
+              <option>shoulders</option><option>upper arms</option><option>upper legs</option><option>waist</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Body Region</label>
+            <select id="f-body_region">
+              <option value="">— select —</option>
+              <option>Core</option><option>Full Body</option><option>Lower Body</option><option>Upper Body</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Category</label><input type="text" id="f-category"></div>
+          <div class="form-group"><label>Attribution</label><input type="text" id="f-attribution"></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Video Links</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>YouTube URL (demo video)</label><input type="url" id="f-video_url" placeholder="https://youtu.be/..."></div>
+          <div class="form-group"><label>Explanation URL</label><input type="url" id="f-explanation_url" placeholder="https://youtu.be/..."></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Classification</h3>
+        <div class="form-grid cols-3">
+          <div class="form-group">
+            <label>Difficulty</label>
+            <select id="f-difficulty">
+              <option value="">— select —</option>
+              <option>Novice</option><option>Beginner</option><option>Intermediate</option>
+              <option>Advanced</option><option>Expert</option><option>Master</option><option>Grand Master</option><option>Legendary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Classification</label>
+            <select id="f-classification">
+              <option value="">— select —</option>
+              <option>Animal Flow</option><option>Balance</option><option>Ballistics</option>
+              <option>Bodybuilding</option><option>Calisthenics</option><option>Grinds</option>
+              <option>Mobility</option><option>Olympic Weightlifting</option><option>Plyometric</option>
+              <option>Postural</option><option>Powerlifting</option><option>Unsorted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mechanics</label>
+            <select id="f-mechanics">
+              <option value="">— select —</option>
+              <option>Compound</option><option>Isolation</option><option>Pull</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Laterality</label>
+            <select id="f-laterality">
+              <option value="">— select —</option>
+              <option>Bilateral</option><option>Contralateral</option><option>Ipsilateral</option><option>Unilateral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Force Type</label>
+            <select id="f-force_type">
+              <option value="">— select —</option>
+              <option>Push</option><option>Pull</option><option>Push &amp; Pull</option><option>Other</option><option>Unsorted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Posture</label>
+            <select id="f-posture">
+              <option value="">— select —</option>
+              <option>Standing</option><option>Seated</option><option>Supine</option><option>Prone</option>
+              <option>Kneeling</option><option>Tall Kneeling</option><option>Half Kneeling</option>
+              <option>Quadruped</option><option>Hanging</option><option>Bridge</option>
+              <option>Side Lying</option><option>Side Plank</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Grip</label>
+            <select id="f-grip">
+              <option value="">— select —</option>
+              <option>Neutral</option><option>Pronated</option><option>Supinated</option>
+              <option>Mixed Grip</option><option>False Grip</option><option>Goblet</option>
+              <option>Bottoms Up</option><option>No Grip</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Movement Patterns</h3>
+        <div class="checkbox-grid" id="f-movement_patterns"></div>
+      </div>
+      <div class="form-section">
+        <h3>Planes of Motion</h3>
+        <div class="checkbox-grid" id="f-planes_of_motion">
+          <label><input type="checkbox" value="Sagittal Plane"> Sagittal Plane</label>
+          <label><input type="checkbox" value="Frontal Plane"> Frontal Plane</label>
+          <label><input type="checkbox" value="Transverse Plane"> Transverse Plane</label>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3>Instructions</h3>
+        <div class="form-group"><label>Instructions (plain text)</label><textarea id="f-instructions" rows="4"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span class="note" id="ex-modal-id"></span>
+      <span style="flex:1"></span>
+      <button class="btn-ghost" onclick="closeModal('ex-modal')">Cancel</button>
+      <button class="btn-primary" onclick="saveExercise()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ WORKOUT / SKILL MODAL ══════════════════ -->
+<div class="modal-overlay hidden" id="wo-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="wo-modal-title">Add Workout</h2>
+      <button class="btn-ghost btn-sm" onclick="closeModal('wo-modal')">✕ Close</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-section">
+        <h3>Info</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Title *</label>
+            <input type="text" id="wo-title" placeholder="Morning Yoga Flow">
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="wo-type" onchange="onWoTypeChange()">
+              <option value="workout">Workout</option>
+              <option value="skill">Skill</option>
+            </select>
+          </div>
+          <div class="form-group" id="wo-cat-group">
+            <label id="wo-cat-label">Category</label>
+            <select id="wo-category">
+              <option value="">— select —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Duration (minutes)</label>
+            <input type="number" id="wo-duration" value="20" min="1" max="240">
+          </div>
+          <div class="form-group">
+            <label>YouTube URL</label>
+            <input type="url" id="wo-videoUrl" placeholder="https://www.youtube.com/watch?v=...">
+          </div>
+          <div class="form-group full">
+            <label>Notes / Description</label>
+            <textarea id="wo-notes" rows="2" placeholder="Brief description shown on the card…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Card Color</h3>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="color-swatches" id="color-swatches"></div>
+          <div id="wo-color-preview" title="Current color"></div>
+          <input type="color" id="wo-color-input" oninput="setWoColor(this.value)" title="Custom color" style="width:32px;height:28px;padding:1px;border-radius:4px;border:1px solid var(--border);cursor:pointer">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Exercises / Steps</h3>
+        <p class="note" style="margin-bottom:10px">Each step has a title and either a duration (seconds) or a rep count.</p>
+        <div class="ex-steps" id="wo-steps"></div>
+        <button class="btn-ghost" style="margin-top:8px;width:100%" onclick="addStep()">+ Add Step</button>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <span class="note" id="wo-modal-id-note"></span>
+      <span style="flex:1"></span>
+      <button class="btn-ghost" onclick="closeModal('wo-modal')">Cancel</button>
+      <button class="btn-primary" onclick="saveWorkout()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const API = 'http://localhost:3000';
+
+// ── Constants ─────────────────────────────────────────────────────
+const WORKOUT_CATEGORIES = [
+  { id: 'dance',        label: 'Dance',        color: '#FFE4E8' },
+  { id: 'yoga',         label: 'Yoga',         color: '#E8DDFB' },
+  { id: 'somatic',      label: 'Somatic',      color: '#D8F4D8' },
+  { id: 'handstand',    label: 'Handstand',    color: '#D6E9FF' },
+  { id: 'coordination', label: 'Coordination', color: '#FFF3CD' },
+  { id: 'balance',      label: 'Balance',      color: '#E0F0FF' },
+  { id: 'hiit',         label: 'HIIT',         color: '#FFE8D0' },
+  { id: 'mobility',     label: 'Mobility',     color: '#E8F5E9' },
+];
+
+const SKILL_CATEGORIES = [
+  { id: 'handstand',           label: 'Handstand',         color: '#D6E9FF' },
+  { id: 'macaco',              label: 'Macaco',            color: '#FFE4E8' },
+  { id: 'pull-up',             label: 'Pull Up',           color: '#D8F4D8' },
+  { id: 'mexican-cartwheel',   label: 'Mexican Cartwheel', color: '#FFF3CD' },
+  { id: 'bridge',              label: 'Bridge',            color: '#E8DDFB' },
+];
+
+const ALL_COLORS = [
+  '#FFE4E8','#E8DDFB','#D8F4D8','#D6E9FF','#FFF3CD',
+  '#E0F0FF','#FFE8D0','#E8F5E9','#F0F0F0','#FDECEA',
+];
+
+const MOVEMENT_PATTERNS = [
+  'Horizontal Push','Horizontal Pull','Vertical Push','Vertical Pull',
+  'Hip Hinge','Hip Dominant','Knee Dominant','Hip Extension','Hip Flexion',
+  'Hip Abduction','Hip Adduction','Hip External Rotation','Hip Internal Rotation',
+  'Shoulder Flexion','Shoulder Abduction','Shoulder External Rotation','Shoulder Internal Rotation',
+  'Shoulder Scapular Plane Elevation','Scapular Elevation',
+  'Elbow Flexion','Elbow Extension','Wrist Flexion','Wrist Extension',
+  'Ankle Dorsiflexion','Ankle Plantar Flexion',
+  'Spinal Flexion','Spinal Extension','Lateral Flexion','Spinal Rotational','Rotational',
+  'Anti-Extension','Anti-Flexion','Anti-Lateral Flexion','Anti-Rotational',
+  'Loaded Carry','Isometric Hold','Locomotion','Lateral Locomotion','Other','Unsorted*',
+];
+
+// Build movement pattern checkboxes
+const mpContainer = document.getElementById('f-movement_patterns');
+MOVEMENT_PATTERNS.forEach(p => {
+  const lbl = document.createElement('label');
+  lbl.innerHTML = `<input type="checkbox" value="${p}"> ${p}`;
+  mpContainer.appendChild(lbl);
+});
+
+// Build color swatches
+const swatchContainer = document.getElementById('color-swatches');
+ALL_COLORS.forEach(c => {
+  const btn = document.createElement('button');
+  btn.className = 'swatch';
+  btn.style.background = c;
+  btn.title = c;
+  btn.onclick = () => setWoColor(c);
+  swatchContainer.appendChild(btn);
+});
+
+// ── State ─────────────────────────────────────────────────────────
+let currentExId = null;
+let currentWoId = null;
+let currentWoType = 'all';    // all | workout | skill
+let currentWoCat = '';
+let currentWoColor = '#F0F0F0';
+let stepCounter = 0;
+let searchTimer = null;
+
+// ── Auth ──────────────────────────────────────────────────────────
+function getToken() { return document.getElementById('token-input').value.trim(); }
+function headers() { return { 'Authorization': `Bearer ${getToken()}`, 'Content-Type': 'application/json' }; }
+
+async function onTokenChange() {
+  const badge = document.getElementById('auth-badge');
+  badge.textContent = '...'; badge.className = '';
+  try {
+    const r = await fetch(`${API}/api/admin?resource=exercises&limit=1`, { headers: headers() });
+    if (r.ok) {
+      badge.textContent = 'OK'; badge.className = 'ok';
+      sessionStorage.setItem('admin_token', getToken());
+      loadExercises(0);
+    } else {
+      badge.textContent = r.status === 401 ? 'Invalid token' : 'Error';
+    }
+  } catch { badge.textContent = 'Cannot reach API'; }
+}
+
+// ── Tabs ──────────────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.getElementById('tab-exercises').classList.toggle('hidden', name !== 'exercises');
+  document.getElementById('tab-workouts').classList.toggle('hidden', name !== 'workouts');
+  if (name === 'workouts') { buildWoCatPills(); loadWorkouts(); }
+}
+
+// ── Toast ─────────────────────────────────────────────────────────
+function toast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = isError ? 'show error' : 'show';
+  setTimeout(() => { el.className = ''; }, 3000);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// EXERCISES
+// ══════════════════════════════════════════════════════════════════
+let exOffset = 0, exTotal = 0;
+const PAGE = 50;
+
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadExercises(0), 350);
+}
+
+async function loadExercises(offset = exOffset) {
+  exOffset = offset;
+  const q = document.getElementById('ex-search').value.trim();
+  const bodyPart = document.getElementById('ex-body-part').value;
+  const media = document.getElementById('ex-media').value;
+  const params = new URLSearchParams({ resource: 'exercises', limit: PAGE, offset });
+  if (q) params.set('q', q);
+  if (bodyPart) params.set('body_part', bodyPart);
+  if (media) params.set('media', media);
+
+  const tbody = document.getElementById('ex-tbody');
+  tbody.innerHTML = '<tr><td colspan="8" class="loading">Loading...</td></tr>';
+  try {
+    const r = await fetch(`${API}/api/admin?${params}`, { headers: headers() });
+    if (r.status === 401) { tbody.innerHTML = '<tr><td colspan="8" class="loading">Enter a valid admin token</td></tr>'; return; }
+    const data = await r.json();
+    exTotal = data.total;
+    document.getElementById('ex-count').textContent = `${data.total.toLocaleString()} exercises`;
+    renderExerciseTable(data.items);
+    renderPagination();
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="8" class="loading">Error: ${e.message}</td></tr>`;
+  }
+}
+
+function renderExerciseTable(items) {
+  const tbody = document.getElementById('ex-tbody');
+  if (!items.length) { tbody.innerHTML = '<tr><td colspan="8" class="loading">No results</td></tr>'; return; }
+  tbody.innerHTML = items.map(e => {
+    const hasGif = Boolean(e.gif_url), hasYt = Boolean(e.video_url);
+    const badge = hasGif ? `<span class="badge badge-gif">GIF</span>`
+      : hasYt ? `<span class="badge badge-yt">YouTube</span>`
+      : `<span class="badge badge-none">—</span>`;
+    const thumb = hasGif ? `<img class="gif-thumb" src="${API}/${e.gif_url}" alt="" onerror="this.style.display='none'">` : '';
+    return `<tr>
+      <td style="font-size:11px;color:var(--muted)">${e.id}</td>
+      <td>${thumb}</td>
+      <td class="name-cell"><span title="${e.name}">${e.name}</span></td>
+      <td>${badge}</td>
+      <td>${e.body_part || '—'}</td>
+      <td style="font-size:12px">${e.equipment || '—'}</td>
+      <td style="font-size:12px">${e.difficulty || '—'}</td>
+      <td><div class="actions"><button class="btn-ghost btn-sm" onclick="openExerciseModal('${e.id}')">Edit</button></div></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderPagination() {
+  const el = document.getElementById('ex-pagination');
+  const totalPages = Math.ceil(exTotal / PAGE);
+  const current = Math.floor(exOffset / PAGE);
+  if (totalPages <= 1) { el.innerHTML = ''; return; }
+  let html = '';
+  if (current > 0) html += `<button class="btn-ghost" onclick="loadExercises(${(current-1)*PAGE})">← Prev</button>`;
+  html += `<span style="font-size:12px;color:var(--muted)">Page ${current+1} of ${totalPages}</span>`;
+  if (current < totalPages-1) html += `<button class="btn-ghost" onclick="loadExercises(${(current+1)*PAGE})">Next →</button>`;
+  el.innerHTML = html;
+}
+
+// ── Exercise Modal ────────────────────────────────────────────────
+async function openExerciseModal(id) {
+  currentExId = id;
+  document.getElementById('ex-modal-title').textContent = id ? `Edit: ${id}` : 'Add Exercise';
+  document.getElementById('ex-modal-id').textContent = id || 'New record';
+  clearExerciseForm();
+  if (id) {
+    try {
+      const r = await fetch(`${API}/api/admin?resource=exercises&id=${id}`, { headers: headers() });
+      populateExerciseForm(await r.json());
+    } catch { toast('Failed to load exercise', true); return; }
+  }
+  document.getElementById('match-results').innerHTML = '';
+  document.getElementById('match-search').value = '';
+  document.getElementById('ex-modal').classList.remove('hidden');
+}
+
+function clearExerciseForm() {
+  ['gif_url','image','media_id','name','equipment','target','muscle_group',
+   'secondary_muscles','body_part','body_region','category','attribution',
+   'video_url','explanation_url','difficulty','classification','mechanics',
+   'laterality','force_type','posture','grip','instructions'].forEach(f => {
+    const el = document.getElementById(`f-${f}`); if (el) el.value = '';
+  });
+  document.querySelectorAll('#f-movement_patterns input, #f-planes_of_motion input').forEach(c => c.checked = false);
+  previewGif();
+}
+
+function populateExerciseForm(ex) {
+  const set = (id, val) => { const el = document.getElementById(`f-${id}`); if (el) el.value = val ?? ''; };
+  ['gif_url','image','media_id','name','equipment','target','muscle_group',
+   'body_part','body_region','category','attribution','video_url','explanation_url',
+   'difficulty','classification','mechanics','laterality','force_type','posture','grip','instructions'
+  ].forEach(f => set(f, ex[f]));
+  set('secondary_muscles', Array.isArray(ex.secondary_muscles) ? ex.secondary_muscles.join(', ') : ex.secondary_muscles);
+  const mp = ex.movement_patterns || [];
+  document.querySelectorAll('#f-movement_patterns input').forEach(c => { c.checked = mp.includes(c.value); });
+  const pm = ex.planes_of_motion || [];
+  document.querySelectorAll('#f-planes_of_motion input').forEach(c => { c.checked = pm.includes(c.value); });
+  previewGif();
+}
+
+function previewGif() {
+  const url = document.getElementById('f-gif_url').value.trim();
+  const img = document.getElementById('gif-preview'), ph = document.getElementById('gif-placeholder');
+  if (url) { img.src = url.startsWith('http') ? url : `${API}/${url}`; img.style.display='block'; ph.style.display='none'; }
+  else { img.src=''; img.style.display='none'; ph.style.display=''; }
+}
+
+function getExerciseFormData() {
+  const g = id => document.getElementById(`f-${id}`)?.value.trim() ?? '';
+  const mp = [...document.querySelectorAll('#f-movement_patterns input:checked')].map(c => c.value);
+  const pm = [...document.querySelectorAll('#f-planes_of_motion input:checked')].map(c => c.value);
+  const secRaw = g('secondary_muscles');
+  return {
+    name: g('name'), equipment: g('equipment'), target: g('target'),
+    muscle_group: g('muscle_group'),
+    secondary_muscles: secRaw ? secRaw.split(',').map(s=>s.trim()).filter(Boolean) : [],
+    body_part: g('body_part'), body_region: g('body_region'), category: g('body_part'),
+    attribution: g('attribution'), gif_url: g('gif_url'), image: g('image'),
+    media_id: g('media_id'), video_url: g('video_url'), explanation_url: g('explanation_url'),
+    difficulty: g('difficulty'), classification: g('classification'), mechanics: g('mechanics'),
+    laterality: g('laterality'), force_type: g('force_type'), posture: g('posture'),
+    grip: g('grip'), instructions: g('instructions'), movement_patterns: mp, planes_of_motion: pm,
+  };
+}
+
+async function saveExercise() {
+  const data = getExerciseFormData();
+  if (!data.name) { toast('Name is required', true); return; }
+  const method = currentExId ? 'PUT' : 'POST';
+  const url = currentExId
+    ? `${API}/api/admin?resource=exercises&id=${currentExId}`
+    : `${API}/api/admin?resource=exercises`;
+  try {
+    const r = await fetch(url, { method, headers: headers(), body: JSON.stringify(data) });
+    const result = await r.json();
+    if (!r.ok) { toast(result.error || 'Save failed', true); return; }
+    toast(currentExId ? 'Exercise saved' : `Created: ${result.id}`);
+    closeModal('ex-modal');
+    loadExercises(exOffset);
+  } catch (e) { toast(e.message, true); }
+}
+
+// ── File Upload ───────────────────────────────────────────────────
+function handleUpload() {
+  const file = document.getElementById('f-upload').files[0];
+  if (!file) return;
+  const status = document.getElementById('upload-status');
+  status.textContent = 'Reading...';
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    const ext = file.name.split('.').pop().toLowerCase();
+    const mediaType = ext === 'gif' ? 'gif' : 'image';
+    status.textContent = 'Uploading...';
+    try {
+      const r = await fetch(`${API}/api/admin?resource=upload`, {
+        method: 'POST', headers: headers(),
+        body: JSON.stringify({ filename: file.name, data: ev.target.result, mediaType }),
+      });
+      const res = await r.json();
+      if (!r.ok) { status.textContent = `Error: ${res.error}`; return; }
+      if (mediaType === 'gif') {
+        document.getElementById('f-gif_url').value = res.path;
+        if (!document.getElementById('f-image').value)
+          document.getElementById('f-image').value = res.path.replace('videos/','images/').replace('.gif','.jpg');
+      } else {
+        document.getElementById('f-image').value = res.path;
+      }
+      previewGif(); status.textContent = `Uploaded: ${res.path}`;
+    } catch (e) { status.textContent = `Error: ${e.message}`; }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── Match from main DB ────────────────────────────────────────────
+async function searchMainDb() {
+  const q = document.getElementById('match-search').value.trim();
+  if (!q) return;
+  const container = document.getElementById('match-results');
+  container.innerHTML = '<span style="font-size:12px;color:var(--muted)">Searching...</span>';
+  try {
+    const r = await fetch(`${API}/api/admin?resource=main-exercises&q=${encodeURIComponent(q)}`, { headers: headers() });
+    const data = await r.json();
+    if (!data.items.length) { container.innerHTML = '<span style="font-size:12px;color:var(--muted)">No matches</span>'; return; }
+    container.innerHTML = data.items.map(e => `
+      <div class="match-result-item" onclick='applyMatch(${JSON.stringify(e)})'>
+        ${e.gif_url ? `<img src="${API}/${e.gif_url}" alt="">` : '<div style="width:32px;height:32px;background:#f3f4f6;border-radius:3px"></div>'}
+        <span><strong>${e.name}</strong> <span style="color:var(--muted)">(${e.id})</span></span>
+        ${e.gif_url ? `<span class="badge badge-gif" style="margin-left:auto">GIF</span>` : ''}
+      </div>`).join('');
+  } catch (e) { container.innerHTML = `<span style="font-size:12px;color:var(--danger)">${e.message}</span>`; }
+}
+
+function applyMatch(ex) {
+  document.getElementById('f-gif_url').value = ex.gif_url || '';
+  document.getElementById('f-image').value = ex.image || '';
+  document.getElementById('f-media_id').value = ex.media_id || '';
+  document.getElementById('f-attribution').value = ex.attribution || '';
+  previewGif();
+  document.getElementById('match-results').innerHTML =
+    `<span style="font-size:12px;color:var(--success)">Applied GIF from: ${ex.name}</span>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// WORKOUTS & SKILLS
+// ══════════════════════════════════════════════════════════════════
+
+function buildWoCatPills() {
+  const container = document.getElementById('wo-cat-pills');
+  const cats = currentWoType === 'skill' ? SKILL_CATEGORIES
+              : currentWoType === 'workout' ? WORKOUT_CATEGORIES
+              : [...WORKOUT_CATEGORIES, ...SKILL_CATEGORIES.filter(s => !WORKOUT_CATEGORIES.find(w => w.id === s.id))];
+
+  const all = [{ id: '', label: 'All', color: '#F0F2F5' }, ...cats];
+  container.innerHTML = all.map(c => `
+    <button class="cat-pill ${currentWoCat === c.id ? 'active' : ''}"
+      style="background:${c.color};color:rgba(0,0,0,.65)"
+      onclick="setWoCat('${c.id}')">${c.label}</button>
+  `).join('');
+}
+
+function setWoType(type) {
+  currentWoType = type; currentWoCat = '';
+  document.querySelectorAll('.type-tab').forEach(b => b.classList.toggle('active', b.dataset.wtype === type));
+  buildWoCatPills();
+  loadWorkouts();
+}
+
+function setWoCat(cat) {
+  currentWoCat = cat;
+  buildWoCatPills();
+  loadWorkouts();
+}
+
+async function loadWorkouts() {
+  const grid = document.getElementById('wo-grid');
+  grid.innerHTML = '<div class="loading">Loading...</div>';
+  const params = new URLSearchParams({ resource: 'workouts' });
+  if (currentWoType !== 'all') params.set('type', currentWoType);
+  if (currentWoCat) params.set('category', currentWoCat);
+  try {
+    const r = await fetch(`${API}/api/admin?${params}`, { headers: headers() });
+    if (r.status === 401) { grid.innerHTML = '<div class="loading">Enter a valid admin token</div>'; return; }
+    const data = await r.json();
+    if (!data.items.length) { grid.innerHTML = '<div class="loading">No items found</div>'; return; }
+    grid.innerHTML = data.items.map(w => renderWoCard(w)).join('');
+  } catch (e) { grid.innerHTML = `<div class="loading">Error: ${e.message}</div>`; }
+}
+
+function getCatColor(w) {
+  if (w.color) return w.color;
+  const cats = w.type === 'skill' ? SKILL_CATEGORIES : WORKOUT_CATEGORIES;
+  return cats.find(c => c.id === w.category)?.color || '#F0F2F5';
+}
+
+function renderWoCard(w) {
+  const color = getCatColor(w);
+  const title = w.title || w.name || '(untitled)';
+  const cat = [...WORKOUT_CATEGORIES, ...SKILL_CATEGORIES].find(c => c.id === w.category);
+  const catLabel = cat?.label || w.category || (w.body_part ? `body: ${w.body_part}` : '');
+  const stepCount = (w.exercises?.length || 0) + (w.exercise_ids?.length || 0);
+  const ytBtn = w.videoUrl ? `<a href="${w.videoUrl}" target="_blank">▶ YouTube</a>` : '';
+  return `
+    <div class="wo-card" style="background:${color}">
+      <div class="wo-card-type">${w.type || 'workout'}</div>
+      ${catLabel ? `<div class="wo-card-cat">${catLabel}</div>` : ''}
+      <h3>${title}</h3>
+      <div class="wo-card-meta">${w.durationMinutes ? `${w.durationMinutes} min` : ''} ${stepCount ? `· ${stepCount} steps` : ''}</div>
+      ${w.notes ? `<p class="wo-card-notes">${w.notes}</p>` : ''}
+      <div class="wo-card-actions">
+        ${ytBtn}
+        <button onclick="openWorkoutModal('${w.id}')">Edit</button>
+        <button class="btn-del" onclick="deleteWorkout('${w.id}','${(title).replace(/'/g,"\\'")}')">Delete</button>
+      </div>
+    </div>`;
+}
+
+// ── Workout Modal ─────────────────────────────────────────────────
+function onWoTypeChange() {
+  const type = document.getElementById('wo-type').value;
+  const catSelect = document.getElementById('wo-category');
+  const catLabel = document.getElementById('wo-cat-label');
+  catLabel.textContent = type === 'skill' ? 'Skill' : 'Category';
+  const cats = type === 'skill' ? SKILL_CATEGORIES : WORKOUT_CATEGORIES;
+  catSelect.innerHTML = '<option value="">— select —</option>' +
+    cats.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+}
+
+function setWoColor(hex) {
+  currentWoColor = hex;
+  document.getElementById('wo-color-preview').style.background = hex;
+  document.getElementById('wo-color-input').value = hex;
+  document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('selected', s.title === hex));
+}
+
+async function openWorkoutModal(id, defaultType) {
+  currentWoId = id;
+  const title = id ? `Edit: ${id}` : (defaultType === 'skill' ? 'Add Skill' : 'Add Workout');
+  document.getElementById('wo-modal-title').textContent = title;
+  document.getElementById('wo-modal-id-note').textContent = id || '';
+
+  // Reset
+  document.getElementById('wo-title').value = '';
+  document.getElementById('wo-type').value = defaultType || 'workout';
+  document.getElementById('wo-duration').value = 20;
+  document.getElementById('wo-videoUrl').value = '';
+  document.getElementById('wo-notes').value = '';
+  document.getElementById('wo-steps').innerHTML = '';
+  stepCounter = 0;
+  onWoTypeChange();
+  setWoColor('#F0F0F0');
+
+  if (id) {
+    try {
+      const r = await fetch(`${API}/api/admin?resource=workouts&id=${id}`, { headers: headers() });
+      const w = await r.json();
+      document.getElementById('wo-title').value = w.title || w.name || '';
+      document.getElementById('wo-type').value = w.type || 'workout';
+      onWoTypeChange();
+      document.getElementById('wo-category').value = w.category || '';
+      document.getElementById('wo-duration').value = w.durationMinutes || 20;
+      document.getElementById('wo-videoUrl').value = w.videoUrl || '';
+      document.getElementById('wo-notes').value = w.notes || '';
+      setWoColor(w.color || '#F0F0F0');
+      // Load inline steps
+      const steps = w.exercises?.length ? w.exercises
+        : (w.exercise_ids || []).map((eid, i) => ({ id: `ex-${i+1}`, title: eid, seconds: w.work_seconds || 45 }));
+      steps.forEach(s => addStep(s));
+    } catch { toast('Failed to load workout', true); return; }
+  } else if (defaultType === 'workout') {
+    // Pre-select category from current filter
+    onWoTypeChange();
+    if (currentWoCat) document.getElementById('wo-category').value = currentWoCat;
+    const cat = WORKOUT_CATEGORIES.find(c => c.id === currentWoCat);
+    if (cat) setWoColor(cat.color);
+  }
+
+  document.getElementById('wo-modal').classList.remove('hidden');
+}
+
+function addStep(data) {
+  stepCounter++;
+  const idx = stepCounter;
+  const isSec = !data?.reps;
+  const row = document.createElement('div');
+  row.className = 'ex-step-row'; row.dataset.idx = idx;
+  row.innerHTML = `
+    <span class="step-num">${document.querySelectorAll('.ex-step-row').length + 1}</span>
+    <input type="text" class="ex-step-title" placeholder="Step title" value="${data?.title || ''}">
+    <select class="ex-step-unit" onchange="updateStepPlaceholder(this)">
+      <option value="seconds" ${isSec?'selected':''}>sec</option>
+      <option value="reps" ${!isSec?'selected':''}>reps</option>
+    </select>
+    <input type="number" class="ex-step-value" min="1" max="9999"
+      value="${data?.seconds || data?.reps || 30}" placeholder="${isSec?'seconds':'reps'}">
+    <button class="del-step" onclick="removeStep(this)" title="Remove">×</button>`;
+  document.getElementById('wo-steps').appendChild(row);
+  reindexSteps();
+}
+
+function removeStep(btn) {
+  btn.closest('.ex-step-row').remove();
+  reindexSteps();
+}
+
+function reindexSteps() {
+  document.querySelectorAll('.ex-step-row').forEach((row, i) => {
+    row.querySelector('.step-num').textContent = i + 1;
+  });
+}
+
+function updateStepPlaceholder(sel) {
+  const input = sel.nextElementSibling;
+  input.placeholder = sel.value === 'seconds' ? 'seconds' : 'reps';
+}
+
+function getSteps() {
+  return [...document.querySelectorAll('.ex-step-row')].map((row, i) => {
+    const unit = row.querySelector('.ex-step-unit').value;
+    const val = +row.querySelector('.ex-step-value').value || 30;
+    return {
+      id: `ex-${i+1}`,
+      title: row.querySelector('.ex-step-title').value.trim(),
+      [unit]: val,
+    };
+  });
+}
+
+async function saveWorkout() {
+  const titleVal = document.getElementById('wo-title').value.trim();
+  if (!titleVal) { toast('Title is required', true); return; }
+  const type = document.getElementById('wo-type').value;
+  const category = document.getElementById('wo-category').value;
+  const steps = getSteps();
+
+  const wo = {
+    title: titleVal,
+    name: titleVal,        // keep for legacy API
+    type,
+    category,
+    durationMinutes: +document.getElementById('wo-duration').value || 20,
+    videoUrl: document.getElementById('wo-videoUrl').value.trim(),
+    notes: document.getElementById('wo-notes').value.trim(),
+    exercises: steps,
+    exercise_ids: [],      // legacy field; cleared when using inline steps
+    color: currentWoColor,
+    createdAt: Date.now(),
+    body_part: category || '',
+    work_seconds: steps.find(s => s.seconds)?.seconds || 45,
+    rest_seconds: 15,
+  };
+
+  // New workout needs an ID
+  if (!currentWoId) {
+    wo.id = `${type === 'skill' ? 'skill' : 'wo'}-${category || 'new'}-${Date.now()}`.toLowerCase().replace(/\s+/g,'-');
+  }
+
+  const method = currentWoId ? 'PUT' : 'POST';
+  const url = currentWoId
+    ? `${API}/api/admin?resource=workouts&id=${currentWoId}`
+    : `${API}/api/admin?resource=workouts`;
+
+  try {
+    const r = await fetch(url, { method, headers: headers(), body: JSON.stringify(wo) });
+    const result = await r.json();
+    if (!r.ok) { toast(result.error || 'Save failed', true); return; }
+    toast(currentWoId ? 'Saved' : `Created: ${result.id}`);
+    closeModal('wo-modal');
+    loadWorkouts();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function deleteWorkout(id, name) {
+  if (!confirm(`Delete "${name}"?`)) return;
+  try {
+    const r = await fetch(`${API}/api/admin?resource=workouts&id=${id}`, { method: 'DELETE', headers: headers() });
+    if (r.ok) { toast('Deleted'); loadWorkouts(); }
+    else { const e = await r.json(); toast(e.error || 'Delete failed', true); }
+  } catch (e) { toast(e.message, true); }
+}
+
+// ── Modal helpers ─────────────────────────────────────────────────
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+['ex-modal','wo-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal(id);
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal('ex-modal'); closeModal('wo-modal'); }
+});
+
+// ── Init ──────────────────────────────────────────────────────────
+const saved = sessionStorage.getItem('admin_token');
+if (saved) { document.getElementById('token-input').value = saved; onTokenChange(); }
+</script>
+</body>
+</html>
