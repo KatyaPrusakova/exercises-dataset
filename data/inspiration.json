@@ -1,0 +1,657 @@
+{
+ "version": 2,
+ "quotes": [
+  {
+   "id": "q001",
+   "text": "In the morning when thou findest thyself unwilling to rise, consider with thyself presently, it is to go about a man's work that I am stirred up.",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q002",
+   "text": "How easy a thing is it for a man to put off from him all turbulent adventitious imaginations, and presently to be in perfect rest and tranquillity!",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q003",
+   "text": "To comprehend all in a few words, our life is short; we must endeavour to gain the present time with best discretion and justice.",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q004",
+   "text": "Thou hast had experience of that other kind of life: make now trial of this also.",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q005",
+   "text": "That which before was in her way, is now her readiest way.",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q006",
+   "text": "For as for the body, why should I make the grief of my body, to be the grief of my mind?",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q007",
+   "text": "As long as the foot doth that which belongeth unto it to do, and the hand that which belongs unto it, their labour, whatsoever it be, is not unnatural.",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q008",
+   "text": "What is the use that now at this present I make of my soul?",
+   "author": "Marcus Aurelius",
+   "source": "Meditations, tr. Meric Casaubon"
+  },
+  {
+   "id": "q009",
+   "text": "Men are disturbed not by things, but by the views which they take of things.",
+   "author": "Epictetus",
+   "source": "The Enchiridion"
+  },
+  {
+   "id": "q010",
+   "text": "Exercise, therefore, what is in your power.",
+   "author": "Epictetus",
+   "source": "The Enchiridion"
+  },
+  {
+   "id": "q011",
+   "text": "Sickness is an impediment to the body, but not to the will unless itself pleases.",
+   "author": "Epictetus",
+   "source": "The Enchiridion"
+  },
+  {
+   "id": "q012",
+   "text": "The body is to everyone the proper measure of its possessions, as the foot is of the shoe.",
+   "author": "Epictetus",
+   "source": "The Enchiridion"
+  },
+  {
+   "id": "q013",
+   "text": "The journey of a thousand li commenced with a single step.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q014",
+   "text": "He who overcomes others is strong; he who overcomes himself is mighty.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q015",
+   "text": "The soft overcomes the hard; and the weak the strong.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q016",
+   "text": "Let it be still, and it will gradually become clear.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q017",
+   "text": "Gravity is the root of lightness; stillness, the ruler of movement.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q018",
+   "text": "The highest excellence is like that of water.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q019",
+   "text": "The softest thing in the world dashes against and overcomes the hardest.",
+   "author": "Lao Tzu",
+   "source": "Tao Teh King, tr. James Legge"
+  },
+  {
+   "id": "q020",
+   "text": "The wise man keeps earnestness as his best jewel.",
+   "author": "The Dhammapada",
+   "source": "tr. F. Max Müller"
+  },
+  {
+   "id": "q021",
+   "text": "He who is earnest and meditative, obtains ample joy.",
+   "author": "The Dhammapada",
+   "source": "tr. F. Max Müller"
+  },
+  {
+   "id": "q022",
+   "text": "Earnest among the thoughtless, awake among the sleepers, the wise man advances like a racer, leaving behind the hack.",
+   "author": "The Dhammapada",
+   "source": "tr. F. Max Müller"
+  },
+  {
+   "id": "q023",
+   "text": "It is good to tame the mind, which is difficult to hold in and flighty, rushing wherever it listeth; a tamed mind brings happiness.",
+   "author": "The Dhammapada",
+   "source": "tr. F. Max Müller"
+  },
+  {
+   "id": "q024",
+   "text": "Self is the lord of self, who else could be the lord?",
+   "author": "The Dhammapada",
+   "source": "tr. F. Max Müller"
+  },
+  {
+   "id": "q025",
+   "text": "By rousing himself, by earnestness, by restraint and control, the wise man may make for himself an island which no flood can overwhelm.",
+   "author": "The Dhammapada",
+   "source": "tr. F. Max Müller"
+  },
+  {
+   "id": "q026",
+   "text": "But when true Love awakens, dies\nThe Self, that despot dark and vain.",
+   "author": "Rumi",
+   "source": "The Festival of Spring, from the Díván, tr. William Hastie"
+  },
+  {
+   "id": "q027",
+   "text": "Fair World Rose, O blossom forth; sweet Heart-buds unfold in Love.",
+   "author": "Rumi",
+   "source": "The Festival of Spring, from the Díván, tr. William Hastie"
+  },
+  {
+   "id": "q028",
+   "text": "O Heart, awake thou too, in Duty's might.",
+   "author": "Rumi",
+   "source": "The Festival of Spring, from the Díván, tr. William Hastie"
+  },
+  {
+   "id": "q029",
+   "text": "The Tulips danced; the Lilies, drinking there,\nTheir brightest hues to thee display, O Rose.",
+   "author": "Rumi",
+   "source": "The Festival of Spring, from the Díván, tr. William Hastie"
+  },
+  {
+   "id": "q030",
+   "text": "I sing the body electric.",
+   "author": "Walt Whitman",
+   "source": "Leaves of Grass"
+  },
+  {
+   "id": "q031",
+   "text": "Do I contradict myself? Very well then I contradict myself, (I am large, I contain multitudes.)",
+   "author": "Walt Whitman",
+   "source": "Leaves of Grass"
+  },
+  {
+   "id": "q032",
+   "text": "I celebrate myself, and sing myself.",
+   "author": "Walt Whitman",
+   "source": "Leaves of Grass"
+  },
+  {
+   "id": "q033",
+   "text": "I loafe and invite my soul, I lean and loafe at my ease observing a spear of summer grass.",
+   "author": "Walt Whitman",
+   "source": "Leaves of Grass"
+  },
+  {
+   "id": "q034",
+   "text": "I went to the woods because I wished to live deliberately.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q035",
+   "text": "Simplify, simplify.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q036",
+   "text": "If one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q037",
+   "text": "Every morning was a cheerful invitation to make my life of equal simplicity, and I may say innocence, with Nature herself.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q038",
+   "text": "Things do not change; we change.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q039",
+   "text": "Let him step to the music which he hears, however measured or far away.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q040",
+   "text": "It is not important that he should mature as soon as an apple-tree or an oak.",
+   "author": "Henry David Thoreau",
+   "source": "Walden"
+  },
+  {
+   "id": "q041",
+   "text": "Trust thyself: every heart vibrates to that iron string.",
+   "author": "Ralph Waldo Emerson",
+   "source": "Essays, First Series"
+  },
+  {
+   "id": "q042",
+   "text": "Nothing can bring you peace but yourself.",
+   "author": "Ralph Waldo Emerson",
+   "source": "Essays, First Series"
+  },
+  {
+   "id": "q043",
+   "text": "Nothing great was ever achieved without enthusiasm.",
+   "author": "Ralph Waldo Emerson",
+   "source": "Essays, First Series"
+  },
+  {
+   "id": "q044",
+   "text": "Insist on yourself; never imitate.",
+   "author": "Ralph Waldo Emerson",
+   "source": "Essays, First Series"
+  },
+  {
+   "id": "q045",
+   "text": "The way of life is wonderful; it is by abandonment.",
+   "author": "Ralph Waldo Emerson",
+   "source": "Essays, First Series"
+  },
+  {
+   "id": "q046",
+   "text": "Your body heard every rep. Thank it.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q047",
+   "text": "Flexibility is patience you can see.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q048",
+   "text": "The bridge you could not do last month is being built inside you right now.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q049",
+   "text": "Nobody learns a macaco on the first day. Everybody who has one kept showing up.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q050",
+   "text": "Breathe into the stretch. It opens for kindness, not for force.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q051",
+   "text": "Strength is what you practise. Softness is what you allow.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q052",
+   "text": "Today you moved. That is the whole secret.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q053",
+   "text": "Your spine is a river. Keep it flowing.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q054",
+   "text": "Rest is part of the training, not a break from it.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q055",
+   "text": "Small daily steps make big splits.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q056",
+   "text": "The floor is not your enemy. It is your partner.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q057",
+   "text": "Every fall in practice is a lesson your body keeps.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q058",
+   "text": "Move for the pleasure of it, and progress follows.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q059",
+   "text": "Hands on the ground, heart to the sky.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q060",
+   "text": "You do not have to feel ready. You only have to begin.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q061",
+   "text": "A good session ends with a smile, not with pain.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q062",
+   "text": "Your future handstand thanks you for today's wrists.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q063",
+   "text": "Consistency beats intensity. Come back tomorrow.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q064",
+   "text": "Listen to the body. It speaks in sensations, not words.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q065",
+   "text": "Be curious about the movement, not afraid of it.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q066",
+   "text": "Joints love movement the way plants love water.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q067",
+   "text": "Celebrate the tiny wins: one more breath, one more centimetre.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q068",
+   "text": "Play is the oldest way to train.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q069",
+   "text": "When it feels hard, slow down. When it feels easy, stay honest.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q070",
+   "text": "You are not behind. You are exactly where your practice is.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q071",
+   "text": "The wheel turns because you keep turning it.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q072",
+   "text": "Let the exhale do the stretching.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q073",
+   "text": "Grounded feet, light heart.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q074",
+   "text": "Dance is just movement that forgot to be serious.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q075",
+   "text": "Two hours for yourself is not selfish. It is maintenance of joy.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q076",
+   "text": "A strong back carries a soft heart.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q077",
+   "text": "Your edge moves a little every day. Meet it gently.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q078",
+   "text": "There is no perfect form, only your next better one.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q079",
+   "text": "What you repeat, you become.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q080",
+   "text": "Today's effort is tomorrow's ease.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q081",
+   "text": "Trust the process; every session counts, even the clumsy ones.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q082",
+   "text": "Open the front, strengthen the back, free the breath.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q083",
+   "text": "You trained when it would have been easier not to. Remember that feeling.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q084",
+   "text": "Lightness is earned through roots.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q085",
+   "text": "Every skill is a stack of boring basics done with love.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q086",
+   "text": "Stay a little longer in the shape. That is where change happens.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q087",
+   "text": "Healthy is not a look. It is a way of moving through the day.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q088",
+   "text": "Upside down, the world makes a different kind of sense.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q089",
+   "text": "Your body is your first home. Keep it warm and open.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q090",
+   "text": "Progress is not a straight line. It is a wheel.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q091",
+   "text": "Fear shrinks every time you show up anyway.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q092",
+   "text": "Make friends with the floor, and the air will follow.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q093",
+   "text": "Sweat today, softness tomorrow.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q094",
+   "text": "You are building a body that can play for the rest of your life.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q095",
+   "text": "One day the skill will feel easy, and you will miss the struggle a little.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q096",
+   "text": "Notice what got easier this week.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q097",
+   "text": "Gentle and persistent wins every time.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q098",
+   "text": "Motion is lotion for the joints.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q099",
+   "text": "The best training is the one you come back to.",
+   "author": "OhMyBody",
+   "source": ""
+  },
+  {
+   "id": "q100",
+   "text": "Well done. Drink water, breathe out, smile.",
+   "author": "OhMyBody",
+   "source": ""
+  }
+ ],
+ "art": [
+  {
+   "id": "01-now",
+   "title": "now",
+   "file": "01-now.png"
+  },
+  {
+   "id": "02-up",
+   "title": "up",
+   "file": "02-up.png"
+  },
+  {
+   "id": "03-soft",
+   "title": "soft",
+   "file": "03-soft.png"
+  },
+  {
+   "id": "04-open",
+   "title": "open",
+   "file": "04-open.png"
+  },
+  {
+   "id": "05-whee",
+   "title": "whee",
+   "file": "05-whee.png"
+  },
+  {
+   "id": "06-rest",
+   "title": "rest",
+   "file": "06-rest.png"
+  },
+  {
+   "id": "07-thank-you-body",
+   "title": "thank you body",
+   "file": "07-thank-you-body.png"
+  },
+  {
+   "id": "08-let-go",
+   "title": "let go",
+   "file": "08-let-go.png"
+  },
+  {
+   "id": "09-again-tomorrow",
+   "title": "again tomorrow",
+   "file": "09-again-tomorrow.png"
+  },
+  {
+   "id": "10-wheel",
+   "title": "wheel",
+   "file": "10-wheel.png"
+  }
+ ]
+}

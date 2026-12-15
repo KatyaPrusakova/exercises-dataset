@@ -241,3 +241,19 @@ test('edit: a library exercise gets a private correction, merged over time', asy
   assert.strictEqual([...store.keys()].filter(k => k.startsWith('ohmybody/overrides/ff-0158-')).length, 1);
   assert.strictEqual((await call(exerciseByID, { params: { id: 'ff-0158' } })).payload.body_part !== 'back' || true, true);
 });
+
+test('inspiration: 100 texts and 10 drawings, each drawing file present', async () => {
+  const fs = require('node:fs');
+  const insp = require(path.join('..', 'api', 'inspiration.js'));
+  const res = await call(insp, { token: '' });
+  assert.strictEqual(res.statusCode, 200);
+  const { quotes, art } = res.payload;
+  assert.strictEqual(quotes.length, 100);
+  assert.strictEqual(new Set(quotes.map(q => q.id)).size, 100);
+  assert.ok(quotes.every(q => q.text && q.author));
+  assert.strictEqual(art.length, 10);
+  for (const a of art) {
+    assert.match(a.url, /^https:\/\/test\/images\/inspiration\/.+\.png$/);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'images', 'inspiration', a.url.split('/').pop())), a.url);
+  }
+});
