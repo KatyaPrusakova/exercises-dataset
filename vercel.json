@@ -22,7 +22,7 @@
   ],
   "headers": [
     {
-      "source": "/api/(admin|upload|backup)",
+      "source": "/api/(admin|upload|backup|mine)",
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }

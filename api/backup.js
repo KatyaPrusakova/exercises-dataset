@@ -7,11 +7,7 @@ const BACKUP_PREFIX = `${PREFIX}backups/`;
 const MAX_BYTES = 4 * 1024 * 1024;   // request bodies on Vercel stop at 4.5 MB
 const KEEP = 10;
 
-function checkAuth(req) {
-  const token = process.env.ADMIN_TOKEN;
-  if (!token) return false;
-  return (req.headers.authorization || '').replace(/^Bearer\s+/, '') === token;
-}
+const { checkAuth } = require('../lib/auth');
 
 async function readBody(req) {
   try {

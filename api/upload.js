@@ -1,7 +1,10 @@
 // POST   /api/upload            add an exercise with a GIF (from the OhMyBody app)
 // DELETE /api/upload?id=my-...  remove one of those exercises
 // Both need "Authorization: Bearer <ADMIN_TOKEN>".
+// Files are stored under unguessable names (a random suffix) and never listed publicly,
+// so only the owner's app, which gets their addresses from /api/mine, can find them.
 const { PREFIX, EXERCISE_PREFIX, blobEnabled, clearCache } = require('../lib/custom');
+const { checkAuth } = require('../lib/auth');
 
 const MAX_GIF_BYTES = 3.2 * 1024 * 1024;   // request bodies on Vercel stop at 4.5 MB
 const MAX_IMAGE_BYTES = 400 * 1024;
@@ -12,12 +15,6 @@ const BODY_PART_TO_REGION = {
   'upper legs': 'Lower Body', 'lower legs': 'Lower Body',
   'waist': 'Core', 'cardio': 'Full Body',
 };
-
-function checkAuth(req) {
-  const token = process.env.ADMIN_TOKEN;
-  if (!token) return false;
-  return (req.headers.authorization || '').replace(/^Bearer\s+/, '') === token;
-}
 
 async function readBody(req) {
   try {
@@ -54,12 +51,14 @@ module.exports = async (req, res) => {
       const url = new URL(req.url, `http://${req.headers.host}`);
       const id = text(url.searchParams.get('id'), 60);
       if (!/^my-[a-z0-9]+$/.test(id)) return res.status(400).json({ error: 'A valid id is required' });
-      const paths = [`${EXERCISE_PREFIX}${id}.json`, `${PREFIX}gifs/${id}.gif`, `${PREFIX}images/${id}.jpg`];
+      const prefixes = [`${EXERCISE_PREFIX}${id}`, `${PREFIX}gifs/${id}`, `${PREFIX}images/${id}`];
       const found = [];
-      for (const pathname of paths) {
-        const page = await list({ prefix: pathname, limit: 1 });
-        const hit = page.blobs.find(b => b.pathname === pathname);
-        if (hit) found.push(hit.url);
+      for (const prefix of prefixes) {
+        const page = await list({ prefix, limit: 20 });
+        for (const blob of page.blobs) {
+          const rest = blob.pathname.slice(prefix.length);
+          if (/^(-[A-Za-z0-9]+)?\.(json|gif|jpg)$/.test(rest)) found.push(blob.url);
+        }
       }
       if (!found.length) return res.status(404).json({ error: 'Not found', id });
       await del(found);
@@ -72,18 +71,22 @@ module.exports = async (req, res) => {
     const body = await readBody(req);
     const name = text(body.name, 120);
     if (!name) return res.status(400).json({ error: 'name is required' });
-    if (!body.gif) return res.status(400).json({ error: 'gif (base64) is required' });
+    // A whole video, already stored by /api/video, can stand in for the GIF.
+    const videoUrl = String(body.video_url || '');
+    const hasVideo = /^https:\/\/[a-z0-9.-]+\.blob\.vercel-storage\.com\/ohmybody\/videos\/[A-Za-z0-9._-]+\.mp4$/.test(videoUrl);
+    if (body.video_url && !hasVideo) return res.status(400).json({ error: 'video_url must come from /api/video' });
+    if (!body.gif && !hasVideo) return res.status(400).json({ error: 'gif (base64) or video_url is required' });
 
-    const gif = decode(body.gif);
-    if (gif.length < 6 || gif.subarray(0, 3).toString('latin1') !== 'GIF') {
+    const gif = body.gif ? decode(body.gif) : null;
+    if (gif && (gif.length < 6 || gif.subarray(0, 3).toString('latin1') !== 'GIF')) {
       return res.status(400).json({ error: 'gif is not a GIF file' });
     }
-    if (gif.length > MAX_GIF_BYTES) return res.status(413).json({ error: 'GIF is too large', max_bytes: MAX_GIF_BYTES });
+    if (gif && gif.length > MAX_GIF_BYTES) return res.status(413).json({ error: 'GIF is too large', max_bytes: MAX_GIF_BYTES });
 
-    const id = `my-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-    const options = { access: 'public', addRandomSuffix: false, cacheControlMaxAge: 31536000 };
+    const id = `my-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+    const options = { access: 'public', addRandomSuffix: true, cacheControlMaxAge: 31536000 };
 
-    const gifBlob = await put(`${PREFIX}gifs/${id}.gif`, gif, { ...options, contentType: 'image/gif' });
+    const gifBlob = gif ? await put(`${PREFIX}gifs/${id}.gif`, gif, { ...options, contentType: 'image/gif' }) : null;
 
     let imageUrl = '';
     if (body.image) {
@@ -111,22 +114,25 @@ module.exports = async (req, res) => {
       instruction_steps: instructions ? instructions.split(/\n+/).map(s => s.trim()).filter(Boolean) : [],
       media_id: id,
       image: imageUrl,
-      gif_url: gifBlob.url,
-      video_url: '',
+      gif_url: gifBlob ? gifBlob.url : '',
+      video_url: hasVideo ? videoUrl : '',
       explanation_url: '',
       attribution: sourceUrl ? `Source: ${sourceUrl}` : '© katya.nownow',
       source_url: sourceUrl,
       has_media: true,
-      has_video: false,
+      has_video: hasVideo,
       classification: 'Custom',
       difficulty: text(body.difficulty, 30),
       mechanics: '',
       custom: true,
+      skills: Array.isArray(body.skills) ? body.skills.map(v => text(v, 40).toLowerCase()).filter(Boolean).slice(0, 10) : [],
+      source_file: text(body.source_file, 200),
+      private: true,
       created_at: new Date().toISOString(),
     };
 
     await put(`${EXERCISE_PREFIX}${id}.json`, JSON.stringify(item), {
-      access: 'public', addRandomSuffix: false, contentType: 'application/json', cacheControlMaxAge: 60,
+      access: 'public', addRandomSuffix: true, contentType: 'application/json', cacheControlMaxAge: 60,
     });
     clearCache();
     return res.status(201).json(item);
