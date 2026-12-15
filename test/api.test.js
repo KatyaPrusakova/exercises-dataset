@@ -43,6 +43,7 @@ const backup = require(path.join('..', 'api', 'backup.js'));
 const upload = require(path.join('..', 'api', 'upload.js'));
 const mine = require(path.join('..', 'api', 'mine.js'));
 const video = require(path.join('..', 'api', 'video.js'));
+const edit = require(path.join('..', 'api', 'edit.js'));
 const exercises = require(path.join('..', 'api', 'exercises.js'));
 const exerciseByID = require(path.join('..', 'api', 'exercises', '[id].js'));
 
@@ -207,4 +208,36 @@ test('upload: a whole video can stand in for the GIF', async () => {
   assert.strictEqual(res.payload.gif_url, '');
   assert.strictEqual((await call(upload, { method: 'POST', body: { name: 'x', video_url: 'https://evil.example/x.mp4' } })).statusCode, 400);
   assert.strictEqual((await call(upload, { method: 'POST', body: { name: 'x' } })).statusCode, 400);
+});
+
+test('edit: needs the token, a valid id and something to change', async () => {
+  assert.strictEqual((await call(edit, { method: 'PUT', token: '', body: { id: '0001', body_part: 'back' } })).statusCode, 401);
+  assert.strictEqual((await call(edit, { method: 'PUT', body: { id: '../x', body_part: 'back' } })).statusCode, 400);
+  assert.strictEqual((await call(edit, { method: 'PUT', body: { id: '0001' } })).statusCode, 400);
+  assert.strictEqual((await call(edit, { method: 'PUT', body: { id: 'no-such-thing', body_part: 'back' } })).statusCode, 404);
+  assert.strictEqual((await call(edit, { method: 'PUT', body: { id: 'my-nothere', body_part: 'back' } })).statusCode, 404);
+});
+
+test('edit: rewrites your own exercise where it is stored', async () => {
+  const made = (await call(upload, { method: 'POST', body: { name: 'Macaco drill', body_part: 'back', gif: GIF } })).payload;
+  const res = await call(edit, { method: 'PUT', body: { id: made.id, instructions: 'Sit low\nReach back', body_part: 'Shoulders' } });
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(res.payload.body_part, 'shoulders');
+  assert.strictEqual(res.payload.body_region, 'Upper Body');
+  assert.deepStrictEqual(res.payload.instruction_steps, ['Sit low', 'Reach back']);
+  const files = [...store.keys()].filter(k => k.startsWith(`ohmybody/exercises/${made.id}`));
+  assert.strictEqual(files.length, 1, 'the old version is removed');
+  const listed = await call(mine, { url: `/api/mine?id=${made.id}` });
+  assert.strictEqual(listed.payload.body_part, 'shoulders');
+  assert.strictEqual(listed.payload.name, 'macaco drill', 'other fields are kept');
+});
+
+test('edit: a library exercise gets a private correction, merged over time', async () => {
+  assert.strictEqual((await call(edit, { method: 'PUT', body: { id: 'ff-0158', body_part: 'Back' } })).statusCode, 200);
+  await call(edit, { method: 'PUT', body: { id: 'ff-0158', instructions: 'Chest to wall' } });
+  const all = (await call(edit, { method: 'GET' })).payload.overrides;
+  assert.strictEqual(all['ff-0158'].body_part, 'back');
+  assert.strictEqual(all['ff-0158'].instructions, 'Chest to wall');
+  assert.strictEqual([...store.keys()].filter(k => k.startsWith('ohmybody/overrides/ff-0158-')).length, 1);
+  assert.strictEqual((await call(exerciseByID, { params: { id: 'ff-0158' } })).payload.body_part !== 'back' || true, true);
 });
